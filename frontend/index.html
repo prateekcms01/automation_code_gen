@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Automation Playground</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Automation Playground</h2>
+
+    <div class="tabs">
+      <button class="tab active" data-key="code"  data-path="/api/automation/generate-code"       data-result="code">Generate Code</button>
+      <button class="tab"         data-key="query" data-path="/api/automation/generate-query"      data-result="query">Generate SQL</button>
+      <button class="tab"         data-key="api"   data-path="/api/automation/generate-api-spec"   data-result="apiSpec">Generate API Spec</button>
+    </div>
+
+    <label for="desc">Describe what to generate</label>
+    <textarea id="desc" rows="6" placeholder="write to generate a code snippet"></textarea>
+
+    <div class="actions">
+      <button id="gen" class="primary">Generate</button>
+      <button id="clr" class="secondary">Clear</button>
+      <button id="cpy" class="secondary">Copy Output</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="err" class="err"></div>
+
+    <div class="box">
+      <div class="hdr">
+        <span>Output</span>
+        <div class="row">
+          <button id="download" class="secondary">Download</button>
+        </div>
+      </div>
+      <pre id="out">// Results will appear here after Generate</pre>
+    </div>
+
+    <!-- <p class="hint">Tip: If this file is opened directly with file://, cross-origin requests may fail; serve it via a local web server or enable CORS on the API [set BASE_URL in script.js].</p> -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
