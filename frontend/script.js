@@ -1,12 +1,10 @@
-// Set the API base URL depending on how you serve the files
-// const BASE_URL = "http://localhost:7000"; // Change to "" if served by the same server
-// const BASE_URL = "https://automation-code-gen-2.onrender.com/";
-
 const dotenv = require("dotenv");
 dotenv.config();
 
 const BASE_URL =
   process.env.BASE_URL || "https://automation-code-gen-2.onrender.com";
+
+console.log("BASE_URL:", BASE_URL);
 
 let active = {
   path: `${BASE_URL}/api/automation/generate-code`,
